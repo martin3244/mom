@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zara Design</title>
+<style>
+body{font-family:Arial, sans-serif;margin:0;background:#f8f8f8;color:#333}
+header{background:#111;color:#fff;padding:15px;display:flex;align-items:center;justify-content:space-between}
+header img{height:40px}
+nav a{color:#fff;margin:0 12px;text-decoration:none;font-weight:bold}
+.hero{background:url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab') center/cover;height:60vh;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
+.hero h1{font-size:48px;background:rgba(0,0,0,0.6);padding:20px}
+.container{padding:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);padding:15px}
+.card img{width:100%;border-radius:10px}
+button{background:#000;color:#fff;padding:10px;border:none;cursor:pointer;margin-top:10px}
+footer{background:#111;color:#fff;padding:20px;text-align:center;margin-top:30px}
+input{padding:8px;width:250px}
+.cart{position:fixed;right:20px;top:80px;background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.2);max-width:250px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Zara Design</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike logo">
+<nav>
+<a href="#products">Products</a>
+<a href="#services">Services</a>
+<a href="#delivery">Delivery</a>
+<a href="#faq">FAQs</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Luxury Fashion & Design Wear</h1>
+</div>
+
+<div class="container">
+
+<h2>Search Products</h2>
+<input id="search" placeholder="Search product">
+<button onclick="searchProduct()">Search</button>
+<p id="searchResult"></p>
+
+<h2 id="products">Products ($3000 Premium Collection)</h2>
+<div class="products" id="productList"></div>
+
+<h2 id="services">Our Services</h2>
+<ul>
+<li>Luxury fashion design</li>
+<li>Custom tailoring</li>
+<li>Personal styling</li>
+<li>Worldwide shipping</li>
+</ul>
+
+<h2 id="delivery">Delivery</h2>
+<p>Fast delivery within USA and international shipping available. Free delivery for orders above $5000.</p>
+
+<h2>Checkout</h2>
+<p>Payment methods:</p>
+<ul>
+<li>Credit / Debit Card</li>
+<li>PayPal</li>
+</ul>
+
+<h2 id="faq">FAQs</h2>
+<p><b>Q: How long does delivery take?</b><br>3-5 days in USA.</p>
+<p><b>Q: Are products original?</b><br>Yes, all products are premium and authentic.</p>
+
+<h2>Customer Reviews</h2>
+<p>⭐⭐⭐⭐⭐ "Amazing quality and fast delivery. Highly recommend!" - Sarah J.</p>
+<p>⭐⭐⭐⭐⭐ "Best luxury fashion in Chicago." - Michael D.</p>
+
+<h2>Contact</h2>
+<p>Location: 520 N Michigan Ave, Chicago, Illinois, USA</p>
+<p>Phone: +1 988 726 62</p>
+
+</div>
+
+<div class="cart">
+<h3>Cart</h3>
+<ul id="cartItems"></ul>
+</div>
+
+<footer>
+<p>© 2026 Zara Design</p>
+</footer>
+
+<script>
+const products=[
+{name:"Royal Evening Dress",price:3000,img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d"},
+{name:"Luxury Wedding Gown",price:3000,img:"https://images.unsplash.com/photo-1529634892454-1c90b0f5c09c"},
+{name:"Designer Heels",price:3000,img:"https://images.unsplash.com/photo-1519744792095-2f2205e87b6f"},
+{name:"Premium Suit",price:3000,img:"https://images.unsplash.com/photo-1521334884684-d80222895322"}
+];
+
+const productList=document.getElementById("productList");
+const cartItems=document.getElementById("cartItems");
+let cart=[];
+
+products.forEach(p=>{
+let div=document.createElement("div");
+div.className="card";
+div.innerHTML=`<img src="${p.img}"><h3>${p.name}</h3><p>$${p.price}</p><button onclick="addToCart('${p.name}')">Add to Cart</button>`;
+productList.appendChild(div);
+});
+
+function addToCart(name){
+cart.push(name);
+updateCart();
+}
+
+function updateCart(){
+cartItems.innerHTML="";
+cart.forEach(i=>{
+let li=document.createElement("li");
+li.textContent=i;
+cartItems.appendChild(li);
+});
+}
+
+function searchProduct(){
+let input=document.getElementById("search").value.toLowerCase();
+let found=products.find(p=>p.name.toLowerCase().includes(input));
+if(found){
+document.getElementById("searchResult").textContent="Product available";
+}else{
+document.getElementById("searchResult").textContent="Product unavailable";
+}
+}
+</script>
+
+</body>
+</html>
